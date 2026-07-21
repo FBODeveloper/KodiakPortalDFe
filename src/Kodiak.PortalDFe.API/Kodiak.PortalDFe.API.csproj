@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.3.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kodiak.PortalDFe.UseCases\Kodiak.PortalDFe.UseCases.csproj" />
+    <ProjectReference Include="..\Kodiak.PortalDFe.Infra\Kodiak.PortalDFe.Infra.csproj" />
+  </ItemGroup>
+
+</Project>

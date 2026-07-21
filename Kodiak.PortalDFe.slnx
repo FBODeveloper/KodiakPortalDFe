@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kodiak.PortalDFe.API/Kodiak.PortalDFe.API.csproj" />
+    <Project Path="src/Kodiak.PortalDFe.Core/Kodiak.PortalDFe.Core.csproj" />
+    <Project Path="src/Kodiak.PortalDFe.Infra/Kodiak.PortalDFe.Infra.csproj" />
+    <Project Path="src/Kodiak.PortalDFe.UseCases/Kodiak.PortalDFe.UseCases.csproj" />
+  </Folder>
+</Solution>
