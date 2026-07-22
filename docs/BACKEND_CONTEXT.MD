@@ -95,3 +95,45 @@
  - Local: `LocalFileStorageService` salva XMLs compactados com GZip
  - Estrutura: `{BasePath}/{cnpj_empresa}/{chave_dfe}.xml.gz`
  - Futuro: migração para S3
+
+---
+
+## Histórico de Sessões
+
+### Sessão 21/07/2026 — Autenticação por API Key
+**O que foi feito:**
+1. Criado `IApiKeyValidator` em `Core/Interfaces` — interface com `ValidateAsync(apiKey)`
+2. Criado `ApiKeyValidator` em `Infra/Services` — consulta `empresa_kodiak` por `chave_acesso` e `ativa = true`
+3. Atualizado `ApiKeyAuthenticationHandler` — injeta `IApiKeyValidator`, valida no DB, seta claims `cnpj_empresa`, `Name`, `AuthenticationMethod`
+4. Atualizado `Program.cs` — registra `IApiKeyValidator` + `AddAuthorization` com policy padrão
+5. Adicionado `[Authorize]` no `DfeParceiroController`
+6. Adicionado `[AllowAnonymous]` no `EmpresaKodiakController`
+7. Criado `.gitignore` para .NET + Next.js/React/TypeScript
+8. Criado `README.md` com documentação completa do projeto
+9. Atualizado `BACKEND_CONTEXT.MD` com autenticação e endpoints
+
+**Decisões tomadas:**
+- Optou-se por API Key por empresa (campo `chave_acesso`) em vez de JWT por enquanto
+- Rotas de gestão de empresas ficam abertas (AllowAnonymous), rotas de DFe exigem auth
+- Serviço dedicado `IApiKeyValidator` injetado no handler em vez de usar repositório direto
+
+### Sessão 22/07/2026 — NSwag para Documentação
+**O que foi feito:**
+1. Instalado `NSwag.AspNetCore` + `NSwag.MSBuild`
+2. Removido `Swashbuckle.AspNetCore` (substituído por NSwag)
+3. Atualizado `Program.cs` — configuração NSwag com segurança ApiKey
+4. Criado `nswag.json` — config para geração de clientes TypeScript e C#
+5. Criado `generate-clients.ps1` — script para gerar clientes a partir da API rodando
+6. Criadas pastas `src/Kodiak.PortalDFe.Client/TypeScript` e `CSharp`
+7. Atualizado `README.md` com documentação NSwag
+
+**UIs disponíveis:**
+- Swagger UI: `/swagger`
+- ReDoc: `/redoc`
+- OpenAPI JSON: `/swagger/v1/swagger.json`
+
+**Geração de clientes:**
+- Script `generate-clients.ps1` gera clientes TypeScript e C# a partir da API rodando
+- Config em `src/Kodiak.PortalDFe.API/nswag.json`
+- API roda em HTTP (porta 5019), script ignora SSL para dev
+- Comando: `.\generate-clients.ps1` ou `.\generate-clients.ps1 -ApiUrl "http://localhost:PORTA"`

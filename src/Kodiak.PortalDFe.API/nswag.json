@@ -1,0 +1,35 @@
+{
+  "runtime": "Net100",
+  "swaggerGenerator": {
+    "fromSpecification": false,
+    "aspNetCoreToOpenApi": {
+      "assembly": "Kodiak.PortalDFe.API.dll",
+      "environment": "Development"
+    }
+  },
+  "generators": {
+    "openApiToTypeScriptClient": {
+      "output": "../Kodiak.PortalDFe.Client/TypeScript/KodiakPortalDFeClient.ts",
+      "className": "KodiakPortalDFeClient",
+      "typeScriptVersion": "5.0",
+      "dateTimeType": "Date",
+      "template": "Fetch",
+      "generateClientClasses": true,
+      "generateClientInterfaces": true,
+      "generateDtoTypes": true
+    },
+    "openApiToCSharpClient": {
+      "output": "../Kodiak.PortalDFe.Client/CSharp/KodiakPortalDFeClient.cs",
+      "useBaseUrl": true,
+      "generateResponseClasses": true,
+      "responseClass": "ClientResponse",
+      "namespace": "Kodiak.PortalDFe.Client",
+      "namespaceForClasses": "Kodiak.PortalDFe.Client.Models",
+      "generateClientInterfaces": true,
+      "generateDtoTypes": true,
+      "generateClientClasses": true,
+      "generateExceptionClasses": true,
+      "exceptionClass": "ApiException"
+    }
+  }
+}

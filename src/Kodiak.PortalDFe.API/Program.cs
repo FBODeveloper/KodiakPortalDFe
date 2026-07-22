@@ -7,44 +7,30 @@ using Kodiak.PortalDFe.Infra.Storage;
 using Kodiak.PortalDFe.UseCases.DfeParceiro;
 using Kodiak.PortalDFe.UseCases.EmpresaKodiak;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.OpenApi.Models;
+using NSwag;
+using NSwag.AspNetCore;
+using NSwag.Generation.Processors.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(c =>
+
+builder.Services.AddOpenApiDocument(document =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo
-    {
-        Title = "Kodiak Portal DFe API",
-        Version = "v1",
-        Description = "API para armazenamento e distribuição de DFe's"
-    });
+    document.Title = "Kodiak Portal DFe API";
+    document.Version = "v1";
+    document.Description = "API para armazenamento e distribuição de DFe's";
 
-    c.AddSecurityDefinition("ApiKey", new OpenApiSecurityScheme
+    document.AddSecurity("ApiKey", new OpenApiSecurityScheme
     {
-        Description = "API Key via header X-Api-Key",
+        Type = OpenApiSecuritySchemeType.ApiKey,
         Name = "X-Api-Key",
-        In = ParameterLocation.Header,
-        Type = SecuritySchemeType.ApiKey,
-        Scheme = "ApiKeyScheme"
+        In = OpenApiSecurityApiKeyLocation.Header,
+        Description = "API Key via header X-Api-Key"
     });
 
-    c.AddSecurityRequirement(new OpenApiSecurityRequirement
-    {
-        {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
-                {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "ApiKey"
-                }
-            },
-            Array.Empty<string>()
-        }
-    });
+    document.OperationProcessors.Add(new AspNetCoreOperationSecurityScopeProcessor("ApiKey"));
 });
 
 builder.Services.AddAuthentication(ApiKeyAuthenticationOptions.DefaultScheme)
@@ -78,8 +64,20 @@ var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseOpenApi(options =>
+    {
+        options.Path = "/swagger/v1/swagger.json";
+    });
+
+    app.UseSwaggerUi(options =>
+    {
+        options.Path = "/swagger";
+    });
+
+    app.UseReDoc(options =>
+    {
+        options.Path = "/redoc";
+    });
 }
 
 app.UseHttpsRedirection();
